@@ -1,1 +1,293 @@
 
+adb connect 192.168.31.217:42059
+
+adb shell pm uninstall -k --user 0 com.xiaomi.NetworkBoost
+adb shell pm install-existing com.miui.phrase
+adb reboot
+
+adb shell top -m 90 -o %CPU,RES,PID,ARGS -s 2
+
+
+magisk自带Zygisk vector提示selinux异常，我安装了Zygisk Next变正常了，又切换回自带Zygisk也显示正常。
+
+adb push E:\miui_rom\xiaomi_os\boot.img /sdcard/Download/boot.img
+
+for %F in (check.sh) do adb push C:\Users\Administrator\Desktop\%F /data/local/tmp/%F && adb shell "tr -d '\r' < /data/local/tmp/%F > /data/local/tmp/%F.run && chmod 755 /data/local/tmp/%F.run && su -c 'sh /data/local/tmp/%F.run'"
+
+magisk ，NoHello，Zygisk Next，Zygisk Assistant，Cirno
+KernelSU，ReZygisk，Vector，NoActive，acc
+com.android.shell
+卸载模块（内核级），隐藏SELinux修改,默认卸载模块
+sudo rm -rf /data/system/Cirno/*
+
+
+
+adb shell "su -c 'cat /sys/class/power_supply/battery/status'"
+adb shell "su -c 'cat /sys/class/power_supply/battery/current_now'"
+
+#检查状态
+adb shell "su -c 'cat /proc/mtk_battery_cmd/current_cmd; echo "---"; cat /proc/mtk_battery_cmd/en_power_path'"
+
+#恢复充电
+adb shell "su -c 'echo 0 0 > /proc/mtk_battery_cmd/current_cmd; echo 1 > /proc/mtk_battery_cmd/en_power_path'"
+
+#停止充电
+adb shell "su -c 'echo 0 1 > /proc/mtk_battery_cmd/current_cmd; echo 0 > /proc/mtk_battery_cmd/en_power_path'"
+
+
+
+su -c "pkill -x check.sh.run"
+
+su <<'EOF'
+pkill -x check.sh.run || true
+nohup /data/local/tmp/check.sh.run > /data/local/tmp/charge.log 2>&1 &
+EOF
+pkill -9 -f "/data/local/tmp/check.sh.run"
+
+#无日志启动
+nohup /data/local/tmp/check.sh.run > /dev/null 2>&1 &
+
+tail -f /data/local/tmp/charge.log
+ps -ef | grep check.sh.run | grep -v grep
+pgrep -af check.sh.run
+adb pull /data/local/tmp/charge.log "%USERPROFILE%\Desktop\charge.log"
+
+
+#平板
+com.xiaomi.aicr
+com.miui.personalassistant
+com.xiaomi.mi_connect_service
+com.xiaomi.migameservice
+com.xiaomi.gamecenter.sdk.service
+com.xiaomi.aiasst.vision
+com.miui.accessibility
+
+
+
+adb shell pm disable-user --user 0 com.miui.analytics
+com.xiaomi.joyose 云端智能性能调度 / 游戏辅助服务
+com.miui.powerkeeper 电池与性能核心组件（系统级功耗管理者）
+、
+com.google.android.gms Google Play 服务
+com.google.android.gsf Google 服务框架
+com.android.vending Google Play 商店
+com.google.android.gms.location.history Google 位置记录
+com.xiaomi.location.fused #融合位置服务——包含了国内地理信息、广告、分析一类功能
+com.xiaomi.metoknlp #网络位置服务——仅在国内系统存在，含有后台分析一类功能
+
+com.miui.cloudservice #小米云服务
+com.xiaomi.micloud.sdk #小米云服务SDK
+com.miui.micloudsync #小米云同步
+com.xiaomi.finddevice 小米查找中心
+com.miui.voiceassist
+com.miui.extraphoto #相册扩展功能
+com.mediatek.voicecommand #语音控制-联发科处理器才有
+com.miui.voicetrigger #语音唤醒
+com.miui.daemon MIUI守护进程
+com.android.healthconnect.controller #健康数据共享
+com.google.android.configupdater #（可能与小米系统权限恢复有关）
+
+
+com.miui.daemon
+com.mediatek.voicecommand
+com.miui.voicetrigger
+com.xiaomi.NetworkBoost
+com.modemdebug
+com.miui.phrase # 剪贴板与常用语/常用语-小米云剪贴板
+com.xiaomi.payment：米币支付
+com.miui.maintenancemode：维修模式 
+com.miuix.editor：文本操作扩展
+com.miui.catcherpatch：内容捕获补丁 
+com.miui.translationservice：MIUI 翻译服务 
+com.miui.translation.kingsoft：金山词霸翻译引擎。
+com.miui.translation.xmcloud：小米云翻译引擎 
+com.xiaomi.mi_connect_service 小米互联通信服务
+com.android.calllogbackup 通话记录备份
+com.android.updater
+com.miui.miservice #服务与反馈
+com.xiaomi.barrage #弹幕通知
+com.android.traceur #系统跟踪——记录短时间内的系统活动。
+com.miui.hybrid (快应用框架)
+#下面这两个问题很大，系统闹钟定时将自己从后台唤醒，Alarm 唤醒拉起
+com.miui.guardprovider #静默录屏与监控服务组件
+com.mobiletools.systemhelper #运营商与使用时长遥测助手
+com.milink.service	小米妙享 / 小米互联互通 (MiLink)
+com.xiaomi.mirror 跨屏协同服务
+com.xiaomi.digitalkey #小米数字车钥匙
+com.miui.cloudbackup #小米云备份
+com.miui.backup #备份
+com.miui.accessibility #小米闻声
+com.miui.bugreport #用户反馈
+com.miui.mishare.connectivity #小米互传
+com.xiaomi.macro #自动连招
+com.miui.securityadd #游戏加速等
+com.miui.vsimcore #小米全球上网底层核心
+com.miui.wmsvc #MIUI无线管理服务
+com.miui.touchassistant # 悬浮球
+com.miui.contentcatcher #应用内容抓取与扩展服务
+com.miui.contentextension #传送门
+com.miui.carlink #CarWith
+com.miui.analytics 系统广告与数据分析
+com.xiaomi.security.onetrack 后台分析组件，配合MIUI analytics
+com.miui.vpnsdkmanager #MiuiVpnSdkManager-小米游戏加速的VPN服务
+com.android.browser 
+com.miui.video
+com.miui.personalassistant	小米负一屏（智能助理）
+com.miui.systemAdSolution 系统广告核心服务
+com.xiaomi.aiasst.service (77M)：小爱通话 / AI 接听服务。
+com.xiaomi.migameservice (53M)：小米游戏中心后台 SDK 服务。
+com.sohu.inputmethod.sogou.xiaomi 搜狗输入法小米版
+com.miui.player 小米音乐
+com.android.quicksearchbox 搜索
+com.xiaomi.aireco 小爱建议
+com.xiaomi.gamecenter.sdk.service 游戏服务
+com.xiaomi.aiasst.vision 小爱翻译
+com.miui.greenguard 未成年人模式
+
+
+
+
+adb shell dumpsys batterystats | findstr /i "bluetooth"
+adb shell dumpsys batterystats | findstr /i "gps"
+adb shell dumpsys batterystats | findstr /i "wake times"
+
+adb shell dumpsys batterystats com.xiaomi.touchservice | findstr /i "Total cpu wakelock"
+
+
+########
+adb shell settings get system touch_prestart_opt_config
+adb shell settings put system touch_prestart_opt_config '{"featureDisable":true,"bgExceptionInterceptDisable":false,"touchDownPreStartBlackList":["disable_all_package"]}'
+
+########
+adb logcat -v time -e "LocationManagerService|Gnss|ProviderRequest|gps"
+adb logcat -c
+adb logcat -e time
+
+adb shell "logcat -v time | grep -iE 'LocationManagerService|requestLocationUpdates|GnssLocationProvider'"
+adb shell "logcat -v time | grep -iE 'ScanManager|startScan|stopScan|BluetoothAdapter'"
+
+#伪装断开充电
+adb shell dumpsys battery unplug
+adb shell dumpsys battery reset
+
+###
+#平板默认（澎湃os3）
+    light_after_inactive_to=+1m0s0ms
+    light_idle_to=+5m0s0ms
+    light_max_idle_to=+30m0s0ms
+    inactive_to=+1m0s0ms
+    sensing_to=+30s0ms
+    locating_to=+5s0ms
+    motion_inactive_to=+10m0s0ms
+    idle_after_inactive_to=+1m0s0ms
+    idle_pending_to=+5m0s0ms
+    max_idle_pending_to=+10m0s0ms
+    quick_doze_delay_to=+1m0s0ms
+    idle_to=+15m0s0ms
+    max_idle_to=+6h0m0s0ms
+
+手机 MIUI14
+    light_after_inactive_to=+4m0s0ms
+    light_idle_to=+5m0s0ms
+    light_max_idle_to=+15m0s0ms
+    inactive_to=+30m0s0ms
+    sensing_to=+4m0s0ms
+    locating_to=+30s0ms
+    motion_inactive_to=+10m0s0ms
+    idle_after_inactive_to=+30m0s0ms
+    idle_pending_to=+5m0s0ms
+    max_idle_pending_to=+10m0s0ms
+    quick_doze_delay_to=+1m0s0ms
+    idle_to=+1h0m0s0ms
+    max_idle_to=+6h0m0s0ms
+
+手机 MIUI14 改良
+    light_after_inactive_to=+4m0s0ms
+    light_idle_to=+5m0s0ms
+    light_max_idle_to=+30m0s0ms
+    inactive_to=+15s0ms
+    sensing_to=+15s0ms
+    locating_to=+5s0ms
+    motion_inactive_to=+10m0s0ms
+    idle_after_inactive_to=+15s0ms
+    idle_pending_to=+5m0s0ms
+    max_idle_pending_to=+10m0s0ms
+    quick_doze_delay_to=+1m0s0ms
+    idle_to=+15m0s0ms
+    max_idle_to=+6h0m0s0ms
+
+
+#手机默认（澎湃os2）
+    light_after_inactive_to=+4m0s0ms
+    light_idle_to=+15m0s0ms
+    light_max_idle_to=+30m0s0ms
+    inactive_to=+15m0s0ms
+    sensing_to=+4m0s0ms
+    locating_to=+5s0ms
+    motion_inactive_to=+10m0s0ms
+    idle_after_inactive_to=+15m0s0ms
+    idle_pending_to=+5m0s0ms
+    max_idle_pending_to=+10m0s0ms
+    quick_doze_delay_to=+1m0s0ms
+    idle_to=+1h0m0s0ms
+    max_idle_to=+6h0m0s0ms
+
+手机 MIUI14 改良
+adb shell "device_config put device_idle light_after_inactive_to 240000 && device_config put device_idle light_idle_to 300000 && device_config put device_idle light_max_idle_to 1800000 && device_config put device_idle inactive_to 15000 && device_config put device_idle sensing_to 15000 && device_config put device_idle locating_to 5000 && device_config put device_idle motion_inactive_to 600000 && device_config put device_idle idle_after_inactive_to 15000 && device_config put device_idle idle_pending_to 300000 && device_config put device_idle max_idle_pending_to 600000 && device_config put device_idle quick_doze_delay_to 60000 && device_config put device_idle idle_to 900000 && device_config put device_idle max_idle_to 21600000"
+
+#平板默认（澎湃os3）
+adb shell "device_config put device_idle light_after_inactive_to 60000 && device_config put device_idle light_idle_to 300000 && device_config put device_idle light_max_idle_to 1800000 && device_config put device_idle inactive_to 60000 && device_config put device_idle sensing_to 30000 && device_config put device_idle locating_to 5000 && device_config put device_idle motion_inactive_to 600000 && device_config put device_idle idle_after_inactive_to 60000 && device_config put device_idle idle_pending_to 300000 && device_config put device_idle max_idle_pending_to 600000 && device_config put device_idle quick_doze_delay_to 60000 && device_config put device_idle idle_to 900000 && device_config put device_idle max_idle_to 21600000"
+
+adb shell "dumpsys deviceidle | grep _to="
+
+
+#如果发现被改回去了： 重新写入一遍平板参数后，最后补跑下面这句即可锁定远程同步覆盖（只冻结系统远程 Flag 下发，不影响日常账号和 App 同步）
+adb shell device_config set_sync_disabled_for_tests persistent
+
+#以后如果想取消锁定并恢复出厂默认
+adb shell device_config set_sync_disabled_for_tests none
+#再运行 
+adb shell device_config reset trusted_defaults device_idle
+
+
+##########
+#设置
+adb shell settings put global cached_apps_freezer enabled
+adb shell device_config put activity_manager_native_boot use_freezer true
+adb shell device_config set_sync_disabled_for_tests persistent
+adb reboot
+
+#检查
+adb shell settings get global cached_apps_freezer
+adb shell device_config get activity_manager_native_boot use_freezer
+adb shell device_config get_sync_disabled_for_tests
+
+#恢复
+adb shell settings delete global cached_apps_freezer
+adb shell device_config delete activity_manager_native_boot use_freezer
+adb shell device_config set_sync_disabled_for_tests none
+
+
+
+
+#####
+adb shell "dumpsys activity settings | grep -E 'use_freezer|freeze_debounce_timeout'"
+#改成 3 秒
+adb shell device_config put activity_manager_native_boot freeze_debounce_timeout 3000
+
+
+fastboot devices            # 必须输出“设备序列号 + fastboot”
+fastboot getvar unlocked    # 确认输出为 unlocked: yes（若为 no 则未解锁，无法刷入）
+.\flash_all.bat
+
+#简洁内核版本号
+adb shell uname -r
+
+adb reboot bootloader
+fastboot devices
+fastboot flash boot kernelsu_patched_20261203_090457.img
+fastboot reboot
+
+adb -d sideload lineage-24.0-20261125-nightly-xaga-signed.zip
+
+adb shell cmd package bg-dexopt-job
