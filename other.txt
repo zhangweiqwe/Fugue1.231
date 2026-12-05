@@ -291,3 +291,6 @@ fastboot reboot
 adb -d sideload lineage-24.0-20261125-nightly-xaga-signed.zip
 
 adb shell cmd package bg-dexopt-job
+
+
+
